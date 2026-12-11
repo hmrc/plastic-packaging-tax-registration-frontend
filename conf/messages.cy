@@ -531,7 +531,7 @@ enrolment.failure.detail.1  = Eich rhif cofrestru ar gyfer y Dreth Deunydd Pacio
 enrolment.failure.detail.1.text  = roi gwybod am broblem os oes angen help arnoch
 
 enrolment.pptReference.title = Beth yw eich rhif cofrestru ar gyfer y Dreth Deunydd Pacio Plastig?
-enrolment.pptReference.hint = Mae hwn yn cynnwys 5 llythyren a 10 rhif, er enghraifft XMPPT1234567890. Bydd i’w weld ar eich llythyr cofrestru ar gyfer y Dreth Deunydd Pacio Plastig.
+enrolment.pptReference.hint = Mae’n dechrau gydag X, wedi’i ddilyn gan lythyren, yna PPT000, yna 7 digid, er enghraifft XMPPT0001234567. Bydd i’w weld ar eich llythyr cofrestru ar gyfer y Dreth Deunydd Pacio Plastig.
 enrolment.pptReference.value.error.empty = Nodwch eich rhif cofrestru ar gyfer y Dreth Deunydd Pacio Plastig
 enrolment.pptReference.value.error.regex = Nodwch eich rhif cofrestru ar gyfer y Dreth Deunydd Pacio Plastig yn y fformat cywir
 
