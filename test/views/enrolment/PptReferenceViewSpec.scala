@@ -71,10 +71,10 @@ class PptReferenceViewSpec extends UnitViewSpec with Matchers {
     "display previously entered data" in {
       val form = PptReference
         .form()
-        .fill(PptReference("XMPPT1234567890"))
+        .fill(PptReference("XMPPT0001234567"))
       val view = createView(form)
 
-      view.getElementById("value").attr("value") mustBe "XMPPT1234567890"
+      view.getElementById("value").attr("value") mustBe "XMPPT0001234567"
     }
 
     "display the appropriate validation error" when {

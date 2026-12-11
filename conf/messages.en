@@ -522,7 +522,7 @@ enrolment.failure.detail.1 = Your PPT reference number is {0}. You can {1}. We w
 enrolment.failure.detail.1.text = report a problem if you need help
 
 enrolment.pptReference.title = What is your Plastic Packaging Tax registration number?
-enrolment.pptReference.hint = This is 5 letters and 10 numbers, for example XMPPT1234567890. It will be on your Plastic Packaging Tax registration letter.
+enrolment.pptReference.hint = This starts with X, followed by a letter, then PPT000, then 7 digits, for example XMPPT0001234567. It’s on your Plastic Packaging Tax registration letter.
 enrolment.pptReference.value.error.empty = Enter your Plastic Packaging Tax registration number
 enrolment.pptReference.value.error.regex = Enter your Plastic Packaging Tax registration number in the correct format
 
