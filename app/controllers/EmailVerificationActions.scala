@@ -76,7 +76,8 @@ trait EmailVerificationActions {
     successCall: Call,
     tooManyAttemptsCall: Call,
     backCall: Call,
-    submitCall: Call
+    submitCall: Call,
+    sectionHeading: Option[String] = None
   )(implicit
     journeyRequest: JourneyRequest[AnyContent],
     messages: Messages,
@@ -92,7 +93,8 @@ trait EmailVerificationActions {
             EmailAddressPasscode.form().withError("value", "Incorrect confirmation code"),
             getProspectiveEmail(),
             backCall,
-            submitCall
+            submitCall,
+            sectionHeading
           )
         )
       case TOO_MANY_ATTEMPTS =>
@@ -103,7 +105,8 @@ trait EmailVerificationActions {
             EmailAddressPasscode.form().withError("value", "Passcode for email address is not found"),
             getProspectiveEmail(),
             backCall,
-            submitCall
+            submitCall,
+            sectionHeading
           )
         )
     }
@@ -174,7 +177,8 @@ trait EmailVerificationActions {
     backCall: Call,
     submitCall: Call,
     confirmVerifiedEmailCall: Call,
-    emailVerificationTooManyAttemptsCall: Call
+    emailVerificationTooManyAttemptsCall: Call,
+    sectionHeading: Option[String] = None
   )(implicit
     req: JourneyRequest[AnyContent],
     messages: Messages,
@@ -188,7 +192,13 @@ trait EmailVerificationActions {
         (formWithErrors: Form[EmailAddressPasscode]) =>
           Future.successful(
             BadRequest(
-              renderEnterEmailVerificationCodePage(formWithErrors, getProspectiveEmail(), backCall, submitCall)
+              renderEnterEmailVerificationCodePage(
+                formWithErrors,
+                getProspectiveEmail(),
+                backCall,
+                submitCall,
+                sectionHeading
+              )
             )
           ),
         verificationCode =>
@@ -197,7 +207,8 @@ trait EmailVerificationActions {
             confirmVerifiedEmailCall,
             emailVerificationTooManyAttemptsCall,
             backCall,
-            submitCall
+            submitCall,
+            sectionHeading
           )
       )
 

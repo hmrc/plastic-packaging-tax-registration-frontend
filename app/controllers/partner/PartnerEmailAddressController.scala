@@ -50,6 +50,8 @@ class PartnerEmailAddressController @Inject() (
   private def emailVerificationTooManyAttemptsCall =
     routes.PartnerEmailAddressController.emailVerificationTooManyAttempts()
 
+  private val nominatedPartnerSectionHeading = Some("partnership.job-title-page.section-header")
+
   def displayNewPartner(): Action[AnyContent] =
     doDisplay(
       None,
@@ -93,7 +95,7 @@ class PartnerEmailAddressController @Inject() (
             getProspectiveEmail(),
             routes.PartnerEmailAddressController.displayNewPartner(),
             routes.PartnerEmailAddressController.checkNewPartnerEmailVerificationCode(),
-            Some("partnership.job-title-page.section-header")
+            nominatedPartnerSectionHeading
           )
         )
 
@@ -107,7 +109,8 @@ class PartnerEmailAddressController @Inject() (
           routes.PartnerEmailAddressController.displayNewPartner(),
           routes.PartnerEmailAddressController.checkNewPartnerEmailVerificationCode(),
           routes.PartnerEmailAddressController.emailVerifiedNewPartner(),
-          emailVerificationTooManyAttemptsCall
+          emailVerificationTooManyAttemptsCall,
+          nominatedPartnerSectionHeading
         )
       }.getOrElse(throw new IllegalStateException("Expected partner missing"))
     }
